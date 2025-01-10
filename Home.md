@@ -4,7 +4,7 @@
 
 ## Table des matières
 
-## Membres
+## Membres
 
 Maxence MATHIEU
 Axel RILIEVO
