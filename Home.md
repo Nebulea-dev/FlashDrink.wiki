@@ -306,6 +306,9 @@ WantedBy=multi-user.target
 
 Ensuite, redémarrez les services avec `sudo systemctl enable flask-drink-payment` et `sudo systemctl daemon-reload`
 
+Pour accéder à l'application, rendez-vous sur [http://localhost:5000](http://localhost:5000). 
+Si vous voulez y accéder depuis un autre appareil, il faut nécessairement ouvrir les ports de son réseau pour rediriger les requêtes du port 5000 vers la machine qui héberge ce script.
+
 ### Application mobile
 
 ### Système embarqué
