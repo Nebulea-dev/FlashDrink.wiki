@@ -523,6 +523,10 @@ On remarque deux choses : premièrement, le bouton et le lecteur RFID sont des c
 Ces derniers lisent une entrée qui est envoyée sur un pin GPIO en mode écoute, qui peut ensuite être lu par le programme. 
 Enfin, la pompe n'est pas alimentée directement. A la place, son courant vient d'un MOSFET qui ne laisse passer de courant que si le pin GPIO vert est allumé.
 
+## Démonstration
+
+https://github.com/user-attachments/assets/1016d74c-b476-4518-9d06-095db83a6a90
+
 ## Scénario d'utilisation
 
 TODO : transformer cette partie en une seule grosse partie avec des paragraphes et des images !!!
