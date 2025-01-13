@@ -31,11 +31,12 @@ Conçu pour des environnements comme les espaces de restauration en libre-servic
       3. [Exécuter le programme](#executer-le-programme)
       4. [Automate d'état](#automate-detat)
       5. [Branchements et explication des composants](#branchements-et-explication-des-composants)
-7. [Scénario d'utilisation](#scenario-dutilisation)
-8. [Temps de travail](#temps-de-travail)
-9. [Bilan](#bilan)
-10. [Pistes d'amélioration](#pistes-damelioration)
-11. [Liens](#liens)
+7. [Démonstration](#demonstration)
+8. [Scénario d'utilisation](#scenario-dutilisation)
+9. [Temps de travail](#temps-de-travail)
+10. [Bilan](#bilan)
+11. [Pistes d'amélioration](#pistes-damelioration)
+12. [Liens](#liens)
 
 ## Membres
 
