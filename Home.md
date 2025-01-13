@@ -425,7 +425,7 @@ Le programme principal fonctionne avec un automate d'états qui décrit les diff
 
 Voici l'automate d'états :
 
-![automate d'états du distributeur](assets/automate_etats.svg)
+![automate d'états du distributeur](assets/automate_etats.png)
 
 #### Branchements et explication des composants
 
