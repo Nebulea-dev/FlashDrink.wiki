@@ -311,7 +311,140 @@ Si vous voulez y accéder depuis un autre appareil, il faut nécessairement ouvr
 
 ### Application mobile
 
+L'application mobile a pour objectif de pouvoir s’inscrire, se connecter, ajouter des fonds à son compte et de synchroniser un goblet avec le compte.
+
+Pour créer cette application, on utilise le framework [**React Native**](https://reactnative.dev/), ce qui nous permet de coder l'application en **TypeScript**, et que celle-ci soit cross-platforme (iOS & Android). 
+La très grande majorité des fichiers sont les fichiers de base, nécessaires au fonctionnement d'une application React Native.
+Les fichiers intéressants sont les suivants : `App.tsx`, `screens/LoginScreen.tsx`, `screens/RegisterScreen.tsx` et `screens/ScanScreen.tsx`.
+
+#### App.tsx
+
+`App.tsx` est le fichier racine qui contient le point d'entrée l'application. 
+Pour faire une analogie, on peut voir la fonction `App` comme la fonction `main` d'un programme.
+
+Voici un extrait du code pour comprendre la logique de l'application :
+
+```typescript
+const App: React.FC = () => {
+  const [userId, setUserId] = useState<number | null>(null);
+  const [isRegistering, setIsRegistering] = useState<boolean>(false);
+
+  if (userId) {
+    return <ScanScreen userId={userId} />;
+  }
+
+  return isRegistering ? (
+    <RegisterScreen onNavigateToLogin={() => setIsRegistering(false)} />
+  ) : (
+    <LoginScreen
+      onLoginSuccess={setUserId}
+      onNavigateToRegister={() => setIsRegistering(true)}
+    />
+  );
+};
+```
+
+On remarque que si `userId` est défini, l'utilisateur est connecté, et on affiche la vue `ScanScreen`. 
+Sinon on affiche la vue `LoginScreen` par défaut, et si l'utilisateur souhaite s'inscrire, on affiche la vue `RegisterScreen`.
+
+#### Vues
+
+Les 3 différentes vues vont ensuite faire des requêtes HTTP vers l'API en fonction des actions de l'utilisateur.
+
+Voici un extrait de comment ces requêtes sont faites :
+
+```typescript
+const handleLogin = async () => {
+  setLoading(true);
+  try {
+    const response = await fetch(`${BACKEND_URL}connectUser`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password }),
+    });
+    const result = await response.json();
+
+    if (response.ok) {
+      onLoginSuccess(result.user_id);
+    } else {
+      Alert.alert('Login Failed', result.error || 'Invalid credentials');
+    }
+  } catch (error) {
+    Alert.alert('Error', 'Could not connect to the server');
+  } finally {
+    setLoading(false);
+  }
+};
+```
+
+On utilise une constante `BACKEND_URL` qui contient l'URL de l'API, et on utilise la fonction `fetch` pour envoyer une requête HTTP.
+
 ### Système embarqué
+
+Le système embarqué dans le distributeur de boisson est constitué de 7 composants différents :
+
+- Un raspberry pi 3
+- Un lecteur RFID
+- Un tag RFID
+- Une pompe submergée
+- Un bouton
+- Un afficheur 7-Display
+- Un composant "MOSFET"
+
+Le bouton est le seul moyen pour l'utilisateur d'intéragir avec le distributeur directement, autre qu'avec l'application mobile.
+
+L'afficheur 7-Display permet de voir la quantité de crédits restant sur le compte de l'utilisateur. Chaque crédit compte pour un centime d'euro.
+
+Le lecteur RFID permet de scanner un tag RFID pour lier le goblet au compte de son utilisateur.
+
+#### Raspberry pi 3
+
+Le raspberry pi 3 est le composant central du distributeur. C'est celui qui possède tout le code, et qui interface avec les autre composants pour faire fonctionner le distributeur.
+
+Plusieurs autres micro-controlleurs ont été essayés avant de passer au raspberry pi 3, comme l'Arduino Yun Mini, et le Raspberry Pi Zero. Cependant, le fonctionnement de la connection sans fil de ces micro-controlleurs s'est avérée trop difficile à configurer. Le raspberry pi 3 a le bon goût d'avoir un port HDMI qui permet de facilement configurer la connection sans fil avec l'interface graphique. 
+
+Le système d'exploitation utilisé sur la raspberry pi 3 est `raspbian` à la version du `2024-11-19`. Cela permet d'avoir une version à jour de Debian, de python, et d'autres dépendances essentielles.
+
+#### Programme du distributeur
+
+Le programme du distributeur est écrit en python pour plusieurs raisons :
+- Simplicité d'utilisation, à la fois dans le code et dans l'installation des dépendances en une commande.
+- Très large pannel de dépendances prêtes à l'emploi, comme celle du lecteur RFID et du 7-Display.
+- Possibilité d'envoyer des requêtes HTTP vers l'API très simplement avec le package `requests`.
+
+Le code est divisé en plusieurs fichiers, un pour chaque composant ou fonctionalité du distributeur : 
+- `API.py` pour les requêtes HTTP vers l'API.
+- `Button.py` pour détecter si le bouton est appuyé ou non.
+- `Display.py` pour configurer quoi afficher sur le 7-Display.
+- `Pump.py` pour envoyer ou non du courant dans la pompe grâce au MOSFET
+- `RFID.py` pour la détection et la lecture de tags par le lecteur RFID.
+
+Et enfin, `main.py` contient le programme principal, qui utilise les méthodes des classes de ces différents composants pour faire fonctionner le distributeur.
+
+Le programme principal fonctionne avec un automate d'états qui décrit les différents états dans lequel peut être le distributeur, et comment transitionner d'un état à l'autre.
+
+Voici l'automate d'états :
+
+![automate d'états du distributeur](assets/automate_etats.svg)
+
+#### Branchements et explication des composants
+
+Les différents composants sont reliés au raspberry pi 3 à travers les différents pins de celui-ci. Voici un résumé des rôles de chaque pin du raspberry pi 3 :
+
+![pin layout du raspberry pi 3](assets/pin_layout.jpg)
+
+Voici comment les branchements des différents composants sont faits :
+
+- Les fils oranges sont du courant de 3.3V ou 5V.
+- Les fils noirs sont la masse
+- Les fils violets sont des fils de GPIO en mode écoute
+- Les fils vers sont des fils de GPIO en mode écriture
+
+![branchements raspberry pi 3](assets/branchements.png)
+
+On remarque deux choses : premièrement, le bouton et le lecteur RFID sont des composants indépendants du reste du distributeur. 
+Ces derniers lisent une entrée qui est envoyée sur un pin GPIO en mode écoute, qui peut ensuite être lu par le programme. 
+Enfin, la pompe n'est pas alimentée directement. A la place, son courant vient d'un MOSFET qui ne laisse passer de courant que si le pin GPIO vert est allumé.
 
 ## Scénario d'utilisation
 
