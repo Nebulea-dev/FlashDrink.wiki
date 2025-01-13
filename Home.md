@@ -85,7 +85,7 @@ _<sup>1</sup>La première version utilisait un Arduino Yùn Mini pour sa légèr
 
 ## Conception
 
-## Vue d'ensemble
+### Vue d'ensemble
 
 Le projet s'articule autour de 4 parties qui communiquent entre elles :
 - Un goblet avec un tag RFID.
