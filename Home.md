@@ -563,5 +563,5 @@ Pour améliorer l’expérience utilisateur et rendre le système FlashDrink uti
 
 ## Liens
 
-[Github](https://github.com/Nebulea-dev/FlashDrink)
-[Wiki](https://github.com/Nebulea-dev/FlashDrink/wiki)
+- [Github](https://github.com/Nebulea-dev/FlashDrink)
+- [Wiki](https://github.com/Nebulea-dev/FlashDrink/wiki)
