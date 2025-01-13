@@ -14,6 +14,29 @@ Conçu pour des environnements comme les espaces de restauration en libre-servic
 
 ## Table des matières
 
+1. [Description du projet](#description-du-projet)
+2. [Membres](#membres)
+3. [Problématique à résoudre](#problématique-à-resoudre)
+4. [Motivations](#motivations)
+5. [Matériel utilisé](#materiel-utilise)
+6. [Conception](#conception)
+   1. [Vue d'ensemble](#vue-densemble)
+   2. [Backend](#backend)
+      1. [Structure de la base de données](#structure-de-la-base-de-donnees)
+      2. [Routes de l'API](#routes-de-lapi)
+   3. [Application mobile](#application-mobile)
+   4. [Système embarqué](#systeme-embarque)
+      1. [Raspberry pi 3](#raspberry-pi-3)
+      2. [Programme du distributeur](#programme-du-distributeur)
+      3. [Exécuter le programme](#executer-le-programme)
+      4. [Automate d'état](#automate-detat)
+      5. [Branchements et explication des composants](#branchements-et-explication-des-composants)
+7. [Scénario d'utilisation](#scenario-dutilisation)
+8. [Temps de travail](#temps-de-travail)
+9. [Bilan](#bilan)
+10. [Pistes d'amélioration](#pistes-damelioration)
+11. [Liens](#liens)
+
 ## Membres
 
 Maxence MATHIEU
@@ -46,15 +69,15 @@ Ce projet s’inscrit dans une volonté de :
 
 ## Matériel utilisé
 
-- **Unité de traitement centrale** : Raspberry Pi Zero _(anciennement Arduino Yùn Mini)<sup>1</sup>_.
+- **Microcontrolleur** : Raspberry Pi 3 _(anciennement Arduino Yùn Mini)<sup>1</sup>_.
 
-- **Connecteur récipient** : Lecteur RFID (todo:ref).
+- **Connecteur récipient** : Lecteur RFID [MFRC522](https://www.google.com/search?q=MFRC522).
 
-- **Afficheur** : 7-Display (todo:ref).
+- **Afficheur** : 7-Display [TM1637](https://www.google.com/search?q=TM1637).
 
-- **Distribution du liquide** : Pompe (todo:ref).
+- **Distribution du liquide** : Pompe submergée.
 
-- **Interaction utilisateur** : Bouton classique (todo:ref).
+- **Interaction utilisateur** : Bouton classique d'arcade.
 
 - **Circuit** : breadboard, câblage électrique et tube étanche.
 
@@ -64,7 +87,8 @@ _<sup>1</sup>La première version utilisait un Arduino Yùn Mini pour sa légèr
 
 ## Vue d'ensemble
 
-Le projet s'articule autour de 3 parties qui communiquent entre elles :
+Le projet s'articule autour de 4 parties qui communiquent entre elles :
+- Un goblet avec un tag RFID.
 - Le backend, qui contient la base de donnée des utilisateur et l'API REST qui permet d'intéragir avec cette base de données.
 - L'application mobile, qui permet à un utilisateur de s'inscrire, se connecter, ajouter des fonds à son compte et de synchroniser un goblet avec le compte.
 - Le système embarqué, qui détecte le goblet, demande à au backend les fonds disponibles de l'utilisateur, et verse le liquide quand demandé, dans la limite des fonds disponibles.
@@ -279,7 +303,7 @@ uv venv
 4. **Exécuter le backend**
 
 ```
-source .venv/bin/activate
+source venv/bin/activate
 gunicorn --workers 4 --bind 0.0.0.0:5000 app:app
 ```
 
@@ -289,22 +313,22 @@ Placez ce qui suit (et modifiez-le si nécessaire) dans `/etc/systemd/system/fla
 
 ```
 [Unit]
-Description=Flask Drink Payment System
+Description=Flash Drink Payment System
 After=network.target
 
 [Service]
 User=ubuntu
 WorkingDirectory=/home/ubuntu/objetconnecte
-ExecStart=/home/ubuntu/objetconnecte/.venv/bin/gunicorn --workers 4 --bind 0.0.0.0:5000 app:app
+ExecStart=/home/ubuntu/objetconnecte/venv/bin/gunicorn --workers 4 --bind 0.0.0.0:5000 app:app
 Restart=always
-Environment="PATH=/home/ubuntu/objetconnecte/.venv/bin"
+Environment="PATH=/home/ubuntu/objetconnecte/venv/bin"
 Environment="PYTHONUNBUFFERED=1"
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-Ensuite, redémarrez les services avec `sudo systemctl enable flask-drink-payment` et `sudo systemctl daemon-reload`
+Ensuite, redémarrez les services avec `sudo systemctl enable flash-drink-payment` et `sudo systemctl daemon-reload`
 
 Pour accéder à l'application, rendez-vous sur [http://localhost:5000](http://localhost:5000). 
 Si vous voulez y accéder depuis un autre appareil, il faut nécessairement ouvrir les ports de son réseau pour rediriger les requêtes du port 5000 vers la machine qui héberge ce script.
@@ -421,6 +445,59 @@ Le code est divisé en plusieurs fichiers, un pour chaque composant ou fonctiona
 
 Et enfin, `main.py` contient le programme principal, qui utilise les méthodes des classes de ces différents composants pour faire fonctionner le distributeur.
 
+#### Exécuter le programme
+
+Pour exécuter `main.py`, on utilise la même méthode que pour lancer le backend :
+
+1. **Installer `UV`**
+```
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+2. **Créer un environnement virtuel (venv)**
+
+```
+uv venv
+```
+
+3. **Installer les dépendances**
+
+```uv pip sync requirements.txt```
+
+4. **Exécuter le script**
+
+```
+source venv/bin/activate
+python main.py
+```
+
+5. (Optionnel) **Ajouter le script en tant que service Linux avec `systemctl`**
+
+Placez ce qui suit (et modifiez-le si nécessaire) dans `/etc/systemd/system/flask-drink-embedded.service` :
+
+```
+[Unit]
+Description=Flash Drink Embedded System
+After=network.target
+
+[Service]
+User=flashdrink
+WorkingDirectory=/home/flashdrink/dev/FlashDrink/raspberry
+ExecStart=/home/flashdrink/dev/FlashDrink/raspberry/venv/bin/python /home/flashdrink/dev/FlashDrink/raspberry/main.py
+Restart=always
+Environment="PATH=/home/flashdrink/dev/FlashDrink/raspberry/venv/bin"
+Environment="PYTHONUNBUFFERED=1"
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Ensuite, redémarrez les services avec `sudo systemctl enable flask-drink-payment` et `sudo systemctl daemon-reload`
+
+Le script se lancera au démarage du Raspberry Pi 3.
+
+#### Automate d'état
+
 Le programme principal fonctionne avec un automate d'états qui décrit les différents états dans lequel peut être le distributeur, et comment transitionner d'un état à l'autre.
 
 Voici l'automate d'états :
@@ -448,9 +525,13 @@ Enfin, la pompe n'est pas alimentée directement. A la place, son courant vient 
 
 ## Scénario d'utilisation
 
+TODO : transformer cette partie en une seule grosse partie avec des paragraphes et des images !!!
+
 #### Connexion et synchronisation
 
 Un utilisateur se connecte à FlashDrink via son smartphone et lie son récipient connecté à son compte personnel.
+
+TODO : un screenshot de l'application, avec les 3 pages disponibles
 
 #### Interaction avec le distributeur
 
@@ -462,13 +543,17 @@ Le prix final est automatiquement calculé et débité du compte de l’utilisat
 
 ## Temps de travail
 
+Le temps de travail en présentiel au FabLab était de **15 heures**. L'investissement en temps de travail personnel est estimé à **25 heures**. On estime alors que le temps total de travail est de **40 heures**
+
 ## Bilan
+
+TODO : une conclusion 
 
 ## Pistes d'amélioration
 
 Pour améliorer l’expérience utilisateur et rendre le système FlashDrink utilisable au public, plusieurs pistes peuvent être explorées :
 
-- Amélioration de la précision : Intégrer une pompe faite pour la mesure alimentaire, comme une pompe péristaltique.
+- Amélioration de la précision : Intégrer une pompe faite pour la mesure alimentaire, comme une pompe péristatique.
 
 - Personnalisation avancée : Offrir la possibilité de sélectionner la quantité de boisson directement depuis l’application avant l’utilisation, ainsi que de permettre la sélection parmi plusieurs boissons disponibles sur le distributeur.
 
@@ -478,5 +563,5 @@ Pour améliorer l’expérience utilisateur et rendre le système FlashDrink uti
 
 ## Liens
 
-Github
-Wiki
+[Github](https://github.com/Nebulea-dev/FlashDrink)
+[Wiki](https://github.com/Nebulea-dev/FlashDrink/wiki)
