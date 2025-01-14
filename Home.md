@@ -560,43 +560,43 @@ Enfin, la pompe n'est pas alimentée directement. A la place, son courant vient 
 
 Un utilisateur lance l'application FlashDrink sur son smartphone. Il a le choix entre se connecter ou bien créer un compte. S'il possède déjà un compte, il peut se connecter avec ses identifiants
 
-![Page de connexion](assets/app/login.png)
+![Page de connexion](assets/app/login.png | width=100)
 
 Si l'utilisateur n'a pas de compte, il peut cliquer sur le lien `Don't have an account? Register`. Cela le mène vers la page d'inscription, où il peut créer ses indentifiants
 
-![Page d'inscription](assets/app/register.png)
+![Page d'inscription](assets/app/register.png | width=100)
 
 ### Synchronisation
 
 Une fois connecté sur l'applicaiton, l'utilisateur peut faire 2 actions : synchroniser son goblet à son compte, ou ajouter du solde à son compte.
 
-![Page principale](assets/app/main_page.png)
+![Page principale](assets/app/main_page.png | width=100)
 
 Pour relier son goblet à son compte, il clique sur le bouton `Scan a Tag` qui fait passer l'application en mode "Scan de tag RFID". 
 
-![Interface lorsque l'application cherche un tag](assets/app/scan_tag.png)
+![Interface lorsque l'application cherche un tag](assets/app/scan_tag.png | width=100)
 
 Lorsque l'utilisateur place le goblet sur le scanneur RFID de son smartphone (souvent placé à l'arrière du smartphone), l'application l'informe que le tag a été scanné avec succès.
 
-![Notification de succès de scan de tag](assets/app/scan_tag_success.png)
+![Notification de succès de scan de tag](assets/app/scan_tag_success.png | width=100)
 
 Il peut à présent choisir de déconnecter son compte du tag en cliquant sur le bouton `Disconnect Tag`
 
-![Interface lorsqu'un tag est synchonisé](assets/app/main_page_scanned.png)
+![Interface lorsqu'un tag est synchonisé](assets/app/main_page_scanned.png | width=100)
 
 Si l'utilisateur clique sur ce  bouton, l'application l'informe que le tag a bien été déconnecté
 
-![Notification de succès de déconnexion du tag](assets/app/disconnect_success.png)
+![Notification de succès de déconnexion du tag](assets/app/disconnect_success.png | width=100)
 
 ### Ajout de solde
 
 Pour ajouter du solde à son compte, l'utilisateur peut rentrer un nombre dans le champ textuel, puis appuyer sur le bouton `Add Balance`
 
-![Interface pour ajouter du solde à son compte](assets/app/balance.png)
+![Interface pour ajouter du solde à son compte](assets/app/balance.png | width=100)
 
 Lorsque l'utilisateur clique sur ce bouton, l'applicaiton l'informe que le solde a bien été ajouté
 
-![Notification de succès d'ajout de solde](assets/app/balance_success.png)
+![Notification de succès d'ajout de solde](assets/app/balance_success.png | width=100)
 
 ### Interaction avec le distributeur
 
