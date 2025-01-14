@@ -560,7 +560,7 @@ Enfin, la pompe n'est pas alimentée directement. A la place, son courant vient 
 
 Un utilisateur lance l'application FlashDrink sur son smartphone. Il a le choix entre se connecter ou bien créer un compte. S'il possède déjà un compte, il peut se connecter avec ses identifiants
 
-![Page de connexion](assets/app/login.png | width=100)
+<img src="assets/app/login.png" alt="Page de connexion" width="100">
 
 Si l'utilisateur n'a pas de compte, il peut cliquer sur le lien `Don't have an account? Register`. Cela le mène vers la page d'inscription, où il peut créer ses indentifiants
 
