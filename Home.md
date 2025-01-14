@@ -61,19 +61,19 @@ Ce projet s’inscrit principalement dans une volonté de réduire le gaspillage
 À titre plus personnel, FlashDrink est l'occasion d'apprendre le fonctionnement de systèmes embarqués, de découvrir le monde de l'éléctronique, et de manipuler des composants uniques comme les lecteurs RFID. C'est aussi une opportunité de créer un système complet, robuste et documenté, avec une interface homme-machine intuitive.
 ## Matériel utilisé
 
-- **Microcontrolleur** : [Raspberry Pi 3 Model B](https://www.raspberrypi.com/products/raspberry-pi-3-model-b/), *40.00€*.
+- **Microcontrolleur** : [Raspberry Pi 3 Model B](https://www.raspberrypi.com/products/raspberry-pi-3-model-b/), **40.00€**.
 
-- **Connecteur récipient** : Lecteur RFID [MFRC522](https://www.google.com/search?q=MFRC522), *7.00€*.
+- **Connecteur récipient** : Lecteur RFID [MFRC522](https://www.google.com/search?q=MFRC522), **7.00€**.
 
-- **Afficheur** : 7-Display [TM1637](https://www.google.com/search?q=TM1637), *7.00€*.
+- **Afficheur** : 7-Display [TM1637](https://www.google.com/search?q=TM1637), **7.00€**.
 
-- **Distribution du liquide** : Pompe submergée, *3.80€*.
+- **Distribution du liquide** : Pompe submergée, **3.80€**.
 
-- **Interaction utilisateur** : Bouton classique d'arcade, *3.70€*.
+- **Interaction utilisateur** : Bouton classique d'arcade, **3.70€**.
 
 - **MOSFET** : [Pololu Power Switch](https://www.pololu.com/product/2808), **3.95€**.
 
-- **Circuit** : câblage électrique et tube étanche, *4.00€*.
+- **Circuit** : câblage électrique et tube étanche, **4.00€**.
 
 - **Impression 3D** : 400 grammes de PLA, **8.00€**.
 
@@ -554,8 +554,6 @@ Voici comment les branchements des différents composants sont faits :
 On remarque deux choses : premièrement, le bouton et le lecteur RFID sont des composants indépendants du reste du distributeur. 
 Ces derniers lisent une entrée qui est envoyée sur un pin GPIO en mode écoute, qui peut ensuite être lu par le programme. 
 Enfin, la pompe n'est pas alimentée directement. A la place, son courant vient d'un MOSFET qui ne laisse passer de courant que si le pin GPIO vert est allumé.
-
-## Démonstration
 
 ## Scénario d'utilisation
 
