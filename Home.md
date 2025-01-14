@@ -15,7 +15,11 @@ Une fois son goblet associé, le système se charge de débiter automatiquement 
 3. [Problématique à résoudre](#problématique-à-resoudre)
 4. [Motivations](#motivations)
 5. [Matériel utilisé](#materiel-utilisé)
-6. [Conception](#conception)
+6. [Installation](#installation)
+   1. [Backend](#backend)
+   2. [Système embarqué](#système-embarqué)
+   3. [Application mobile](#application-mobile)
+7. [Conception](#conception)
    1. [Vue d'ensemble](#vue-densemble)
    2. [Backend](#backend)
       1. [Structure de la base de données](#structure-de-la-base-de-données)
@@ -27,9 +31,8 @@ Une fois son goblet associé, le système se charge de débiter automatiquement 
       3. [Exécuter le programme](#exécuter-le-programme)
       4. [Automate d'état](#automate-détat)
       5. [Branchements et explication des composants](#branchements-et-explication-des-composants)
-7. [Démonstration](#démonstration)
 8. [Scénario d'utilisation](#scénario-dutilisation)
-9. [Temps de travail](#temps-de-travail)
+9. [Budget](#budget)
 10. [Bilan](#bilan)
 11. [Pistes d'amélioration](#pistes-damélioration)
 12. [Liens](#liens)
@@ -49,7 +52,7 @@ Dans les espaces de restauration ou les lieux à forte affluence, plusieurs déf
 - Abstraction du paiement : Simplifier le processus de paiement grâce à une facturation automatique connectée.
 - Gestion autonome et simple : Rendre l’utilisation fluide sans interventions complexes.
 
-FlashDrink cherche à concevoir un distributeur de boissons connecté, autonome et écoresponsable,  tout en offrant une expérience utilisateur fluide.
+FlashDrink cherche à concevoir un distributeur de boissons connecté, autonome et écoresponsable, tout en offrant une expérience utilisateur fluide.
 
 ## Motivations
 
