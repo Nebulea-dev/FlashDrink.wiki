@@ -214,7 +214,7 @@ Allez sur cet [article Medium](https://medium.com/@tywosemail/building-an-apk-fi
 
 3. **Build l'application**
 
-Exécutez le script `build.sh`, qui va générer l'APK `app-release.apk` à la racine du dossier `mobile-app`, 
+Exécutez le script `build.sh`, qui va générer l'APK `app-release.apk` à la racine du dossier `mobile-app`.
 
 ## Conception
 
