@@ -189,7 +189,11 @@ Ensuite, redémarrez les services avec `sudo systemctl enable flask-drink-embedd
 
 Le script se lancera au démarage du Raspberry Pi 3.
 
-## Application mobile
+Pour brancher les composants, suivre le diagramme suivant : 
+
+![Branchements raspberry pi 3](assets/branchements.png)
+
+### Application mobile
 
 **Nous conseillons très fortement de simplement télécharger l'application, qui se trouve dans [l'onglet release du git](https://github.com/Nebulea-dev/FlashDrink/releases/latest).**
 Build l'application demande de nombreuses dépendances, beaucoup de configuration et des efforts de debug assez significatifs, parce que React Native est pas toujours très sympathique.
@@ -221,7 +225,7 @@ Le projet s'articule autour de 4 parties qui communiquent entre elles :
 
 Pour résumer ces intéractions, voici un schema :
 
-![schema de la vue d'ensemble des composants](assets/vue_ensemble.png)
+![Schema de la vue d'ensemble des composants](assets/vue_ensemble.png)
 
 ### Backend
 
@@ -238,7 +242,7 @@ La base de données est construit autour de 2 tables : `users` et `tags`. La pre
 
 Voici un schéma de la base de données :
 
-![schema de la base de données](assets/base_de_donnees.svg)
+![Schema de la base de données](assets/base_de_donnees.svg)
 
 Et voici des informations plus détaillées sur chaque champs :
 
@@ -501,7 +505,7 @@ Le lecteur RFID permet de scanner un tag RFID pour lier le goblet au compte de s
 
 Le raspberry pi 3 est le composant central du distributeur. C'est celui qui possède tout le code, et qui interface avec les autre composants pour faire fonctionner le distributeur.
 
-Plusieurs autres microcontrolleurs ont été essayés avant de passer au raspberry pi 3, comme l'Arduino Yun Mini, et le Raspberry Pi Zero. Cependant, le fonctionnement de la connection sans fil de ces microcontrolleurs s'est avérée trop difficile à configurer. Le raspberry pi 3 a le bon goût d'avoir un port HDMI qui permet de facilement configurer la connection sans fil avec l'interface graphique. 
+Plusieurs autres microcontrolleurs ont été essayés avant de passer au raspberry pi 3, comme l'Arduino Yun Mini, et le Raspberry Pi Zero. Cependant, le fonctionnement de la connexion sans fil de ces microcontrolleurs s'est avérée trop difficile à configurer. Le raspberry pi 3 a le bon goût d'avoir un port HDMI qui permet de facilement configurer la connexion sans fil avec l'interface graphique. 
 
 Le système d'exploitation utilisé sur la raspberry pi 3 est `raspbian` à la version du `2024-11-19`. Cela permet d'avoir une version à jour de Debian, de python, et d'autres dépendances essentielles.
 
@@ -527,13 +531,13 @@ Le programme principal fonctionne avec un automate d'états qui décrit les diff
 
 Voici l'automate d'états :
 
-![automate d'états du distributeur](assets/automate_etats.png)
+![Automate d'états du distributeur](assets/automate_etats.png)
 
 #### Branchements et explication des composants
 
 Les différents composants sont reliés au raspberry pi 3 à travers les différents pins de celui-ci. Voici un résumé des rôles de chaque pin du raspberry pi 3 :
 
-![pin layout du raspberry pi 3](assets/pin_layout.jpg)
+![Pin layout du raspberry pi 3](assets/pin_layout.jpg)
 
 Voici comment les branchements des différents composants sont faits :
 
@@ -542,7 +546,7 @@ Voici comment les branchements des différents composants sont faits :
 - Les fils violets sont des fils de GPIO en mode écoute
 - Les fils vers sont des fils de GPIO en mode écriture
 
-![branchements raspberry pi 3](assets/branchements.png)
+![Branchements raspberry pi 3](assets/branchements.png)
 
 On remarque deux choses : premièrement, le bouton et le lecteur RFID sont des composants indépendants du reste du distributeur. 
 Ces derniers lisent une entrée qui est envoyée sur un pin GPIO en mode écoute, qui peut ensuite être lu par le programme. 
@@ -550,25 +554,55 @@ Enfin, la pompe n'est pas alimentée directement. A la place, son courant vient 
 
 ## Démonstration
 
-https://github.com/user-attachments/assets/1016d74c-b476-4518-9d06-095db83a6a90
-
 ## Scénario d'utilisation
 
-TODO : transformer cette partie en une seule grosse partie avec des paragraphes et des images !!!
+### Connexion
 
-#### Connexion et synchronisation
+Un utilisateur lance l'application FlashDrink sur son smartphone. Il a le choix entre se connecter ou bien créer un compte. S'il possède déjà un compte, il peut se connecter avec ses identifiants
 
-Un utilisateur se connecte à FlashDrink via son smartphone et lie son récipient connecté à son compte personnel.
+![Page de connexion](assets/app/login.png)
 
-TODO : un screenshot de l'application, avec les 3 pages disponibles
+Si l'utilisateur n'a pas de compte, il peut cliquer sur le lien `Don't have an account? Register`. Cela le mène vers la page d'inscription, où il peut créer ses indentifiants
 
-#### Interaction avec le distributeur
+![Page d'inscription](assets/app/register.png)
 
-L’utilisateur positionne son récipient sur le distributeur, se distribue lui-même la quantité souhaitée, et voit le prix s’afficher en temps réel.
+### Synchronisation
 
-#### Consommation et paiement
+Une fois connecté sur l'applicaiton, l'utilisateur peut faire 2 actions : synchroniser son goblet à son compte, ou ajouter du solde à son compte.
 
-Le prix final est automatiquement calculé et débité du compte de l’utilisateur sans intervention supplémentaire.
+![Page principale](assets/app/main_page.png)
+
+Pour relier son goblet à son compte, il clique sur le bouton `Scan a Tag` qui fait passer l'application en mode "Scan de tag RFID". 
+
+![Interface lorsque l'application cherche un tag](assets/app/scan_tag.png)
+
+Lorsque l'utilisateur place le goblet sur le scanneur RFID de son smartphone (souvent placé à l'arrière du smartphone), l'application l'informe que le tag a été scanné avec succès.
+
+![Notification de succès de scan de tag](assets/app/scan_tag_success.png)
+
+Il peut à présent choisir de déconnecter son compte du tag en cliquant sur le bouton `Disconnect Tag`
+
+![Interface lorsqu'un tag est synchonisé](assets/app/main_page_scanned.png)
+
+Si l'utilisateur clique sur ce  bouton, l'application l'informe que le tag a bien été déconnecté
+
+![Notification de succès de déconnexion du tag](assets/app/disconnect_success.png)
+
+### Ajout de solde
+
+Pour ajouter du solde à son compte, l'utilisateur peut rentrer un nombre dans le champ textuel, puis appuyer sur le bouton `Add Balance`
+
+![Interface pour ajouter du solde à son compte](assets/app/balance.png)
+
+Lorsque l'utilisateur clique sur ce bouton, l'applicaiton l'informe que le solde a bien été ajouté
+
+![Notification de succès d'ajout de solde](assets/app/balance_success.png)
+
+### Interaction avec le distributeur
+
+L’utilisateur positionne son récipient sur le distributeur, se distribue lui-même la quantité souhaitée, et voit son solde restant s’afficher en temps réel.
+
+https://github.com/user-attachments/assets/1016d74c-b476-4518-9d06-095db83a6a90
 
 ## Budget
 
@@ -598,7 +632,11 @@ On arrive donc à un total de **1009.45€** pour le temps de travail et le prix
 
 ## Bilan
 
-TODO : une conclusion 
+En conclusion, le projet FlashDrink a permis de concevoir un distributeur de boissons autonome et connecté, répondant au problème gaspillage alimentaire.
+
+Nous sommes assez fier d'avoir pu créer une solution complète qui est facile d'utilisation, qui simplifie les paiements, et qui pourrait être utilisé dans tous les environnements de restauration en libre-service. 
+À travers une solution matérielle et logicielle intégrée, le système offre une gestion optimisée de la consommation des utilisateurs, tout en favorisant une démarche écoresponsable grâce à l’utilisation de récipients réutilisables et à la réduction des déchets alimentaires.
+Le travail réalisé a permis d'explorer de nombreux domaines technologiques, allant des systèmes embarqués avec le Raspberry Pi, à la création d'une application mobile avec React Native, sans oublier la mise en place d'un backend avec une API et une base de données.
 
 ## Pistes d'amélioration
 
