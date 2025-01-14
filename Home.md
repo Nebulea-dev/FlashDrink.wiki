@@ -16,16 +16,16 @@ Une fois son goblet associé, le système se charge de débiter automatiquement 
 4. [Motivations](#motivations)
 5. [Matériel utilisé](#materiel-utilisé)
 6. [Installation](#installation)
-   1. [Backend](#backend)
-   2. [Système embarqué](#système-embarqué)
-   3. [Application mobile](#application-mobile)
+   1. [Backend](#backend---installation)
+   2. [Système embarqué](#système-embarqué---installation)
+   3. [Application mobile](#application-mobile---installation)
 7. [Conception](#conception)
    1. [Vue d'ensemble](#vue-densemble)
-   2. [Backend](#backend)
+   2. [Backend](#backend---conception)
       1. [Structure de la base de données](#structure-de-la-base-de-données)
       2. [Routes de l'API](#routes-de-lapi)
-   3. [Application mobile](#application-mobile)
-   4. [Système embarqué](#systeme-embarqué)
+   3. [Application mobile](#application-mobile---conception)
+   4. [Système embarqué](#système-embarqué---conception)
       1. [Raspberry pi 3](#raspberry-pi-3)
       2. [Programme du distributeur](#programme-du-distributeur)
       3. [Exécuter le programme](#exécuter-le-programme)
@@ -82,7 +82,7 @@ Au total, le prix du matériel utilisé s'élève à **77.45€**
 ## Installation
 
 
-### Backend
+### Backend - Installation
 
 On commence par se connecter à la machine qui va héberger le backend, par SSH ou par interface graphique.
 Puis, dans un terminal, on se déplace dans le dossier `backend` du dépot github, et on exécute les étapes suivantes :
@@ -136,7 +136,7 @@ Pour accéder à l'application, rendez-vous sur [http://localhost:5000](http://l
 Si vous voulez y accéder depuis un autre appareil, il faut nécessairement ouvrir les ports de son réseau pour rediriger les requêtes du port 5000 vers la machine qui héberge ce script.
 
 
-### Système embarqué
+### Système embarqué - Installation
 
 Pour exécuter le script sur le microcontrolleur du système embarqué, on utilise la même méthode que pour lancer le backend.
 On commence par se connecter au microcontrolleur, par SSH ou par interface graphique.
@@ -196,7 +196,7 @@ Pour brancher les composants, suivre le diagramme suivant :
 
 ![Branchements raspberry pi 3](assets/branchements.png)
 
-### Application mobile
+### Application mobile - Installation
 
 **Nous conseillons très fortement de simplement télécharger l'application, qui se trouve dans [l'onglet release du git](https://github.com/Nebulea-dev/FlashDrink/releases/latest).**
 Build l'application demande de nombreuses dépendances, beaucoup de configuration et des efforts de debug assez significatifs, parce que React Native est pas toujours très sympathique.
@@ -230,7 +230,7 @@ Pour résumer ces intéractions, voici un schema :
 
 ![Schema de la vue d'ensemble des composants](assets/vue_ensemble.png)
 
-### Backend
+### Backend - Conception
 
 L'API du Système de Paiement RFID Flask permet aux utilisateurs de :
 - Enregistrer et authentifier les comptes utilisateurs.
@@ -416,7 +416,7 @@ L'API REST est un script python qui utilise la librairie `Flask` pour facilement
 - `400` : Champs requis manquants.
 - `404` : Étiquette introuvable.
 
-### Application mobile
+### Application mobile - Conception
 
 L'application mobile a pour objectif de pouvoir s’inscrire, se connecter, ajouter des fonds à son compte et de synchroniser un goblet avec le compte.
 
@@ -486,7 +486,7 @@ const handleLogin = async () => {
 
 On utilise une constante `BACKEND_URL` qui contient l'URL de l'API, et on utilise la fonction `fetch` pour envoyer une requête HTTP.
 
-### Système embarqué
+### Système embarqué - Conception
 
 Le système embarqué dans le distributeur de boisson est constitué de 7 composants différents :
 
