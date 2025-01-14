@@ -2,15 +2,11 @@
 
 ## Description du projet
 
-Le projet FlashDrink vise à concevoir un distributeur de boissons connecté et autonome. Ce système permet :
+Le projet FlashDrink vise à concevoir un distributeur de boissons connecté et autonome, pour des environnements comme les espaces de restauration en libre-service ou les espaces communs.
+Ce système propose une interface utilisateur simple etergonomique, qui permet à l'utilisateur de choisir sa quantité de boisson, évitant ainsi le gachis alimentaire. 
 
-- De distribuer des boissons liquides en utilisant un récipient connecté.
-
-- De débiter automatiquement le compte de l’utilisateur en fonction de sa consommation.
-
-- De proposer une interface utilisateur simple et ergonomique.
-
-Conçu pour des environnements comme les espaces de restauration en libre-service ou les espaces communs, FlashDrink offre une expérience où les utilisateurs peuvent lier un récipient connecté à leur compte via leur smartphone.
+L'utilisateur obtient un goblet connecté, qui peut être associé à son compte.
+Une fois son goblet associé, le système se charge de débiter automatiquement le compte de l'utilisateur en fonction de sa consommation.
 
 ## Table des matières
 
@@ -48,41 +44,37 @@ Axel RILIEVO
 
 Dans les espaces de restauration ou les lieux à forte affluence, plusieurs défis subsistent :
 
+- Gestion des déchets : Favoriser l’utilisation d’un récipient unique et réutilisable pour réduire l’impact environnemental, et limiter le gachis de boisson.
+- Personnalisation de la quantité : Permettre aux utilisateurs de sélectionner précisément la quantité de boisson désirée.
+- Abstraction du paiement : Simplifier le processus de paiement grâce à une facturation automatique connectée.
 - Gestion autonome et simple : Rendre l’utilisation fluide sans interventions complexes.
 
-- Personnalisation de la quantité : Permettre aux utilisateurs de sélectionner précisément la quantité de boisson désirée.
-
-- Gestion des déchets : Favoriser l’utilisation d’un récipient unique et réutilisable pour réduire l’impact environnemental.
-
-- Abstraction du paiement : Simplifier le processus de paiement grâce à une facturation automatique connectée.
-
-FlashDrink cherche à résoudre ces problèmes en proposant un système fluide, connecté et entièrement automatisé.
+FlashDrink cherche à concevoir un distributeur de boissons connecté, autonome et écoresponsable,  tout en offrant une expérience utilisateur fluide.
 
 ## Motivations
 
-Ce projet s’inscrit dans une volonté de :
+Ce projet s’inscrit principalement dans une volonté de réduire le gaspillage. Combien de fois êtes vous allé dans un fast-food, que le menu que vous aviez choisi vous force à prendre une boisson de 50cl, tout ça pour ne pas en boire la moitié ? FlashDrink a pour objectif de transformer cette situation en un mauvais souvenir.
 
-- Répondre aux besoins croissants en terme d'automatisation et de personnalisation dans les espaces publics et les services de restauration.
-
-- Réduire les interactions dans l’expérience utilisateur, notamment en simplifiant le paiement et l'interface avec le distributeur.
-
-- Soutenir une démarche écoresponsable, en favorisant l’utilisation de récipients connectés réutilisables pour limiter les déchets.
-
+À titre plus personnel, FlashDrink est l'occasion d'apprendre le fonctionnement de systèmes embarqués, de découvrir le monde de l'éléctronique, et de manipuler des composants uniques comme les lecteurs RFID. C'est aussi une opportunité de créer un système complet, robuste et documenté, avec une interface homme-machine intuitive.
 ## Matériel utilisé
 
-- **Microcontrolleur** : Raspberry Pi 3 _(anciennement Arduino Yùn Mini)<sup>1</sup>_.
+- **Microcontrolleur** : [Raspberry Pi 3 Model B](https://www.raspberrypi.com/products/raspberry-pi-3-model-b/), *40.00€*.
 
-- **Connecteur récipient** : Lecteur RFID [MFRC522](https://www.google.com/search?q=MFRC522).
+- **Connecteur récipient** : Lecteur RFID [MFRC522](https://www.google.com/search?q=MFRC522), *7.00€*.
 
-- **Afficheur** : 7-Display [TM1637](https://www.google.com/search?q=TM1637).
+- **Afficheur** : 7-Display [TM1637](https://www.google.com/search?q=TM1637), *7.00€*.
 
-- **Distribution du liquide** : Pompe submergée.
+- **Distribution du liquide** : Pompe submergée, *3.80€*.
 
-- **Interaction utilisateur** : Bouton classique d'arcade.
+- **Interaction utilisateur** : Bouton classique d'arcade, *3.70€*.
 
-- **Circuit** : breadboard, câblage électrique et tube étanche.
+- **MOSFET** : [Pololu Power Switch](https://www.pololu.com/product/2808), **3.95€**.
 
-_<sup>1</sup>La première version utilisait un Arduino Yùn Mini pour sa légèreté et sa capacité de connexion Wi-Fi. Cependant, après de multiples tests, il s'est avéré que ce dernier était obsolète, utilisant un protocole Wi-Fi trop âgé._
+- **Circuit** : câblage électrique et tube étanche, *4.00€*.
+
+- **Impression 3D** : 400 grammes de PLA, **8.00€**.
+
+Au total, le prix du matériel utilisé s'élève à **77.45€**
 
 ## Conception
 
@@ -426,7 +418,7 @@ Le lecteur RFID permet de scanner un tag RFID pour lier le goblet au compte de s
 
 Le raspberry pi 3 est le composant central du distributeur. C'est celui qui possède tout le code, et qui interface avec les autre composants pour faire fonctionner le distributeur.
 
-Plusieurs autres micro-controlleurs ont été essayés avant de passer au raspberry pi 3, comme l'Arduino Yun Mini, et le Raspberry Pi Zero. Cependant, le fonctionnement de la connection sans fil de ces micro-controlleurs s'est avérée trop difficile à configurer. Le raspberry pi 3 a le bon goût d'avoir un port HDMI qui permet de facilement configurer la connection sans fil avec l'interface graphique. 
+Plusieurs autres microcontrolleurs ont été essayés avant de passer au raspberry pi 3, comme l'Arduino Yun Mini, et le Raspberry Pi Zero. Cependant, le fonctionnement de la connection sans fil de ces microcontrolleurs s'est avérée trop difficile à configurer. Le raspberry pi 3 a le bon goût d'avoir un port HDMI qui permet de facilement configurer la connection sans fil avec l'interface graphique. 
 
 Le système d'exploitation utilisé sur la raspberry pi 3 est `raspbian` à la version du `2024-11-19`. Cela permet d'avoir une version à jour de Debian, de python, et d'autres dépendances essentielles.
 
@@ -546,9 +538,31 @@ L’utilisateur positionne son récipient sur le distributeur, se distribue lui-
 
 Le prix final est automatiquement calculé et débité du compte de l’utilisateur sans intervention supplémentaire.
 
-## Temps de travail
+## Budget
+
+- [Raspberry Pi 3 Model B](https://www.raspberrypi.com/products/raspberry-pi-3-model-b/) : *40.00€*.
+
+- Lecteur RFID [MFRC522](https://www.google.com/search?q=MFRC522) : *7.00€*.
+
+- 7-Display [TM1637](https://www.google.com/search?q=TM1637) : *7.00€*.
+
+- Pompe submergée : *3.80€*.
+
+- Bouton classique d'arcade : *3.70€*.
+
+- [Pololu Power Switch](https://www.pololu.com/product/2808) : **3.95€**.
+
+- câblage électrique et tube étanche : *4.00€*.
+
+- 400 grammes de PLA : **8.00€**.
+
+Le prix du matériel utilisé s'élève au total à **77.45€**
 
 Le temps de travail en présentiel au FabLab était de **15 heures**. L'investissement en temps de travail personnel est estimé à **25 heures**. On estime alors que le temps total de travail est de **40 heures**
+
+Avec un taux horraire de **11,65 €/heure/personne** (salaire minimal en France), on arrive à un total de **932€** de salaire.
+
+On arrive donc à un total de **1009.45€** pour le temps de travail et le prix du matériel.
 
 ## Bilan
 
@@ -565,6 +579,8 @@ Pour améliorer l’expérience utilisateur et rendre le système FlashDrink uti
 - Extension des transactions : Connecter le système à un vrai compte bancaire ou permettre le rechargement du compte utilisateur via des transactions sécurisées.
 
 - Amélioration de l’interface utilisateur : Remplacer l’actuelle interface limitée à 4 chiffres par une interface plus conviviale et intuitive, offrant plus d’informations et d’options.
+
+- Changer de MOSFET : Remplacer le MOSFET actuel et complexe par un MOFSET beaucoup plus simple, ce qui empêcherait la pompe de parfois s'allumer lors de l'allumage du microcontrolleur.
 
 ## Liens
 
