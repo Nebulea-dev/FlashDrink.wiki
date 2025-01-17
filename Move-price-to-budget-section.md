@@ -61,23 +61,21 @@ Ce projet s’inscrit principalement dans une volonté de réduire le gaspillage
 À titre plus personnel, FlashDrink est l'occasion d'apprendre le fonctionnement de systèmes embarqués, de découvrir le monde de l'éléctronique, et de manipuler des composants uniques comme les lecteurs RFID. C'est aussi une opportunité de créer un système complet, robuste et documenté, avec une interface homme-machine intuitive.
 ## Matériel utilisé
 
-- **Microcontrolleur** : [Raspberry Pi 3 Model B](https://www.raspberrypi.com/products/raspberry-pi-3-model-b/), **40.00€**.
+- **Microcontrolleur** : [Raspberry Pi 3 Model B](https://www.raspberrypi.com/products/raspberry-pi-3-model-b/).
 
-- **Connecteur récipient** : Lecteur RFID [MFRC522](https://www.google.com/search?q=MFRC522), **7.00€**.
+- **Connecteur récipient** : Lecteur RFID [MFRC522](https://www.google.com/search?q=MFRC522).
 
-- **Afficheur** : 7-Display [TM1637](https://www.google.com/search?q=TM1637), **7.00€**.
+- **Afficheur** : 7-Display [TM1637](https://www.google.com/search?q=TM1637).
 
-- **Distribution du liquide** : Pompe submergée, **3.80€**.
+- **Distribution du liquide** : Pompe submergée.
 
-- **Interaction utilisateur** : Bouton classique d'arcade, **3.70€**.
+- **Interaction utilisateur** : Bouton classique d'arcade.
 
-- **MOSFET** : [Pololu Power Switch](https://www.pololu.com/product/2808), **3.95€**.
+- **MOSFET** : [Pololu Power Switch](https://www.pololu.com/product/2808).
 
-- **Circuit** : câblage électrique et tube étanche, **4.00€**.
+- **Circuit** : câblage électrique et tube étanche.
 
-- **Impression 3D** : 400 grammes de PLA, **8.00€**.
-
-Au total, le prix du matériel utilisé s'élève à **77.45€**
+- **Impression 3D** : 400 grammes de PLA.
 
 ## Installation
 
@@ -607,19 +605,19 @@ https://github.com/user-attachments/assets/1016d74c-b476-4518-9d06-095db83a6a90
 
 ## Budget
 
-- [Raspberry Pi 3 Model B](https://www.raspberrypi.com/products/raspberry-pi-3-model-b/) : *40.00€*.
+- [Raspberry Pi 3 Model B](https://www.raspberrypi.com/products/raspberry-pi-3-model-b/) : **40.00€**.
 
-- Lecteur RFID [MFRC522](https://www.google.com/search?q=MFRC522) : *7.00€*.
+- Lecteur RFID [MFRC522](https://www.google.com/search?q=MFRC522) : **7.00€**.
 
-- 7-Display [TM1637](https://www.google.com/search?q=TM1637) : *7.00€*.
+- 7-Display [TM1637](https://www.google.com/search?q=TM1637) : **7.00€**.
 
-- Pompe submergée : *3.80€*.
+- Pompe submergée : **3.80€**.
 
-- Bouton classique d'arcade : *3.70€*.
+- Bouton classique d'arcade : **3.70€**.
 
 - [Pololu Power Switch](https://www.pololu.com/product/2808) : **3.95€**.
 
-- câblage électrique et tube étanche : *4.00€*.
+- câblage électrique et tube étanche : **4.00€**.
 
 - 400 grammes de PLA : **8.00€**.
 
